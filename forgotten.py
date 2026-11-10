@@ -11,6 +11,22 @@ UA = {"User-Agent": "forgotten-accounts/1.0"}
 JDM = "https://raw.githubusercontent.com/jdm-contrib/jdm/master/_data/sites.json"
 
 
+LOGO = r"""
+   __                       _   _
+  / _| ___  _ __ __ _  ___ | |_| |_ ___ _ __
+ | |_ / _ \| '__/ _` |/ _ \| __| __/ _ \ '_ \
+ |  _| (_) | | | (_| | (_) | |_| ||  __/ | | |
+ |_|  \___/|_|  \__, |\___/ \__|\__\___|_| |_|
+                |___/        a c c o u n t s
+          find it. delete it. forget it.
+"""
+
+
+def banner():
+    c = sys.stdout.isatty()
+    print(("[36m" + LOGO + "[0m") if c else LOGO)
+
+
 def get(url, headers=None):
     req = urllib.request.Request(url, headers={**UA, **(headers or {})})
     try:
@@ -45,6 +61,7 @@ def match_delete(domain, sites):
 
 
 def main(email):
+    banner()
     print(f"Auditing {email} (only run this on addresses you own)\n")
     g = gravatar(email)
     print("== Gravatar ==")
