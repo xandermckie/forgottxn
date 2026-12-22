@@ -2,6 +2,26 @@
 
 Linux CLI (Python 3, stdlib only) that audits **your own** email for forgotten accounts and tells you how to delete them.
 
+<p align="center">
+  <img src="docs/media/demo.gif" alt="forgottxn listing old breached accounts with a delete link for each one" width="760">
+</p>
+
+*Real program output with sample breach results for `you@example.com`.*
+
+Most people have old accounts they forgot about, and some of those leaked a password. This lists the ones it can find, oldest first, with a link to delete each one and how hard that site makes it.
+
+- **One file, no dependencies.** Nothing to install past Python 3.
+- **Three sources.** Have I Been Pwned for breaches, Gravatar for linked profiles, JustDeleteMe for the delete links.
+- **Talks only to those services.** There is no middleman server.
+
+## Quick start
+
+    git clone https://github.com/xandermckie/forgottxn.git
+    cd forgottxn
+    python3 forgottxn.py --selftest   # prints "ok"
+
+Then set your key and run it:
+
     export HIBP_API_KEY=...      # https://haveibeenpwned.com/API/Key
     python3 forgottxn.py you@example.com
 
